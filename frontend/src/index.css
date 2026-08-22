@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Design tokens - warm stone neutrals, one emerald accent.
+  Light and dark are two value sets of the SAME palette; components
+  never hardcode a mode. (Theme Lock: one system everywhere.)
+*/
+@layer base {
+  :root {
+    --c-canvas: 245 245 244;   /* stone-100 */
+    --c-surface: 255 255 255;  /* white */
+    --c-line: 231 229 228;     /* stone-200 */
+    --c-ink: 28 25 23;         /* stone-900 */
+    --c-muted: 120 113 108;    /* stone-500 */
+    --c-faint: 168 162 158;    /* stone-400 */
+    --c-accent: 5 150 105;     /* emerald-600 */
+    --c-pos: 21 128 61;        /* green-700 */
+    --c-neg: 190 18 60;        /* rose-700 */
+    --c-warn: 180 83 9;        /* amber-700 */
+  }
+
+  [data-theme="dark"] {
+    --c-canvas: 18 16 15;      /* warmer than stone-950 */
+    --c-surface: 28 25 23;     /* stone-900 */
+    --c-line: 55 49 46;        /* stone-800 */
+    --c-ink: 245 245 244;      /* stone-100 */
+    --c-muted: 168 162 158;    /* stone-400 */
+    --c-faint: 87 83 78;       /* stone-600 */
+    --c-accent: 52 211 153;    /* emerald-400 */
+    --c-pos: 74 222 128;       /* green-400 */
+    --c-neg: 251 113 133;      /* rose-400 */
+    --c-warn: 251 191 36;      /* amber-400 */
+  }
+
+  body {
+    @apply bg-canvas text-ink antialiased;
+    font-feature-settings: "cv11";
+  }
+
+  ::selection {
+    background: rgb(var(--c-accent) / 0.2);
+  }
+}
+
+/* Radius rule (Shape Lock): controls 10px, cards 16px, pills full. */
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-surface;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-[10px] bg-accent
+      px-4 py-2.5 text-sm font-semibold text-white transition
+      hover:brightness-110 active:scale-[0.98]
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-[10px] border border-line
+      bg-surface px-4 py-2.5 text-sm font-medium text-muted transition
+      hover:bg-canvas hover:text-ink active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+  }
+  .icon-btn {
+    @apply grid h-9 w-9 place-items-center rounded-full text-muted transition
+      hover:bg-canvas hover:text-ink active:scale-[0.94];
+  }
+  .input {
+    @apply w-full rounded-[10px] border border-line bg-surface px-3.5 py-2.5 text-sm text-ink
+      placeholder:text-faint focus:border-accent/60 focus:outline-none focus:ring-2 focus:ring-accent/20;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-medium tracking-wide text-muted;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgb(var(--c-line));
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

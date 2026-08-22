@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c1917'/%3E%3Cpath d='M21.5 11.5c-.9-1.4-2.7-2.2-4.9-2.2-2.9 0-5 1.5-5 3.7 0 4.6 10 2.3 10 6.4 0 1.9-1.8 3.3-4.6 3.3-2.4 0-4.3-1-5.2-2.6' stroke='%2334d399' stroke-width='2.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+    <title>Ledgerline - Smart Expense Tracker</title>
+    <script>
+      // Apply saved/system theme before first paint to avoid a flash.
+      (function () {
+        var t = localStorage.getItem("set_theme");
+        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
